@@ -1,0 +1,17 @@
+<a class="skip-link" href="#main" (click)="$event.preventDefault(); main.focus()">
+  Skip to content
+</a>
+
+<header class="topbar">
+  <span class="brand">AI Job Intelligence</span>
+  <nav aria-label="Main">
+    <a routerLink="/system" routerLinkActive="active" ariaCurrentWhenActive="page">System status</a>
+  </nav>
+  <button type="button" class="button" (click)="theme.toggle()">
+    {{ theme.theme() === 'dark' ? 'Light theme' : 'Dark theme' }}
+  </button>
+</header>
+
+<main #main id="main" tabindex="-1">
+  <router-outlet />
+</main>

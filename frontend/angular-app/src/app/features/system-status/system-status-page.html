@@ -1,0 +1,66 @@
+<header class="page-header">
+  <div>
+    <h1>System status</h1>
+    <p class="muted">Live checks reported by the backend API.</p>
+  </div>
+  <button type="button" class="button" [disabled]="loading()" (click)="refresh()">
+    {{ loading() ? 'Checking…' : 'Check again' }}
+  </button>
+</header>
+
+<div aria-live="polite">
+  @if (error(); as message) {
+    <section class="panel panel--error" role="alert">
+      <strong>API unavailable</strong>
+      <p>{{ message }}</p>
+      <p class="muted">Make sure the backend is running, then check again.</p>
+    </section>
+  } @else if (status(); as current) {
+    <section class="panel">
+      <div class="summary">
+        <span class="badge" [class.badge--ok]="current.status === 'ok'">
+          {{ current.status === 'ok' ? 'Operational' : 'Degraded' }}
+        </span>
+        <span class="muted">
+          Version {{ current.version }} · {{ current.environment }} · checked
+          {{ current.checked_at | date: 'mediumTime' }}
+        </span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">
+            Status of each platform component
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Status</th>
+              <th scope="col">Detail</th>
+              <th scope="col" class="numeric">Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (check of current.checks; track check.name) {
+              <tr>
+                <th scope="row">{{ labels[check.name] }}</th>
+                <td>
+                  <span class="badge" [class.badge--ok]="check.status === 'ok'">
+                    {{ check.status === 'ok' ? 'OK' : 'Error' }}
+                  </span>
+                </td>
+                <td>{{ check.detail }}</td>
+                <td class="numeric">
+                  {{ check.latency_ms === null ? '—' : check.latency_ms + ' ms' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  } @else {
+    <section class="panel" aria-busy="true">
+      <p class="muted">Contacting the API…</p>
+    </section>
+  }
+</div>
