@@ -9,12 +9,12 @@
 - CORS fermé par défaut, joker refusé.
 - Ports liés à `127.0.0.1` ; conteneur backend non root ; image nginx non privilégiée.
 - En-têtes nginx : CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`.
-- `npm audit` : 0 vulnérabilité au 2026-11-27.
+- `npm audit` et `pip-audit` : aucune vulnérabilité connue signalée au 2026-11-27.
 
 ## Pas encore en place
 
 - Authentification et limitation de débit.
 - Contrôle des fichiers envoyés (phase 4).
 - Défenses contre l'injection de prompt (phases 6 et 7).
-- Audit des dépendances Python et analyse des images (phase 8).
+- Audit des dépendances automatisé en CI et analyse des images (phase 8).
 - Compte de base de données à privilèges réduits : l'application utilise actuellement le superutilisateur créé par l'image.
